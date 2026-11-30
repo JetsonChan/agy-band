@@ -73,7 +73,7 @@ irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
 - **缓存命中率**：显示本步的缓存复用比例，点开查看命中明细。
 - **5h / 7d 额度条**：直接看到两个周期的额度进度；弹窗支持「已用 / 剩余」一键切换，底栏会跟着同步变化。
 
-底栏提供「流光」和「纯色」两套配色，四项指标都可以按习惯单独开关。
+底栏提供「流光」和「纯色」两套配色，四项指标都可以按习惯单独开关。如果也在用 Claude Code，底栏这套样式也有对应的 [CC-Usage-Band](https://github.com/JetsonChan/CC-Usage-Band)。
 
 <!-- 截图补齐后取消注释（文件放在 docs/images/）
 <p align="center">
@@ -164,10 +164,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugin
 
 ## 致谢
 
-AGY-Band 离不开以下开源项目：
-
-- **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**（MIT）：本项目的插件骨架、安装卸载生命周期、原生 UI 注入与 sidecar 机制源自该项目，并在此基础上做了大幅裁剪与重构。
-- **[JetsonChan/CC-Usage-Band](https://github.com/JetsonChan/CC-Usage-Band)**（MIT）：底栏「上下文 / 缓存命中 / 5h·7d 额度」的信息组织与视觉形态来自该项目。
+感谢 **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**（MIT）——本项目的插件骨架、安装卸载生命周期、原生 UI 注入与 sidecar 机制均源自该项目，并在此基础上做了大幅裁剪与重构。
 
 ## 许可证
 
