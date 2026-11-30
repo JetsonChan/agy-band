@@ -48,8 +48,9 @@ fi
 
 mkdir -p "$tmp/x"
 if have unzip; then unzip -q "$tmp/$zip" -d "$tmp/x"
-elif have tar; then tar -xf "$tmp/$zip" -C "$tmp/x"
-else die "需要 unzip 或 tar 来解压安装包"
+elif have bsdtar; then bsdtar -xf "$tmp/$zip" -C "$tmp/x"
+elif have python3; then python3 -m zipfile -e "$tmp/$zip" "$tmp/x"
+else die "需要 unzip 或 python3 来解压安装包"
 fi
 dir=$(find "$tmp/x" -mindepth 1 -maxdepth 1 -type d | head -n 1)
 [ -n "$dir" ] && [ -f "$dir/install.sh" ] || die "安装包结构异常"

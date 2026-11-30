@@ -40,7 +40,14 @@ try {
   if (-not $dir -or -not (Test-Path (Join-Path $dir.FullName 'install.ps1'))) { Fail '安装包结构异常' }
 
   $extra = @()
-  if ($env:AGY_BAND_ARGS) { $extra += ($env:AGY_BAND_ARGS -split '\s+' | Where-Object { $_ }) }
+  if ($env:AGY_BAND_HOME) { $extra += @('--home', $env:AGY_BAND_HOME) }
+  if ($env:AGY_BAND_ARGS) {
+    foreach ($m in [regex]::Matches($env:AGY_BAND_ARGS, '"([^"]*)"|''([^'']*)''|(\S+)')) {
+      if ($m.Groups[1].Success) { $extra += $m.Groups[1].Value }
+      elseif ($m.Groups[2].Success) { $extra += $m.Groups[2].Value }
+      elseif ($m.Groups[3].Success) { $extra += $m.Groups[3].Value }
+    }
+  }
   if ($args) { $extra += $args }
   & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $dir.FullName 'install.ps1') @extra
   if ($LASTEXITCODE -ne 0) { Fail "安装器退出码 $LASTEXITCODE" }
