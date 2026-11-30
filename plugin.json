@@ -2,6 +2,6 @@
   "name": "agy-band",
   "displayName": "AGY-Band",
   "version": "1.0.0",
-  "description": "Lightweight composer-only enhancements for Antigravity 2.0: context dot-matrix, cache hit, 5h/7d quota bars, one-click Codex button, auto paste-to-txt & >20MB drop, and working border beam.",
+  "description": "Lightweight composer-only enhancements for Antigravity 2.33+: context dot-matrix, cache hit, 5h/7d quota bars, one-click Codex button, auto paste-to-txt & >20MB drop, and working border beam.",
   "logo": "assets/logo.svg"
 }
