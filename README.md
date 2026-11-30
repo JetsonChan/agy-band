@@ -22,15 +22,16 @@
 
 <p>
   <a href="#功能">功能</a> ·
-  <a href="#界面预览">界面预览</a> ·
+  <!-- <a href="#界面预览">界面预览</a> · -->
   <a href="#快速开始">快速开始</a> ·
   <a href="#设置">设置</a> ·
   <a href="#常见问题">常见问题</a> ·
   <a href="#致敬与来源">致谢</a>
 </p>
 
-<!-- 主视觉截图，文件放在 docs/images/hero.png -->
+<!-- 主视觉截图，文件放在 docs/images/hero.png
 <img src="docs/images/hero.png" alt="AGY-Band 效果：Antigravity 输入框底栏的上下文点阵、缓存命中率与 5h / 7d 额度条" width="880" />
+-->
 
 </div>
 
@@ -55,9 +56,9 @@
 
 底栏组件支持 **流光 / 纯色** 两套主题色。所有开关与外观选项都收拢在底栏左侧的 **`AGY-Band · Setting`** 设置浮窗里，见[设置](#设置)。
 
+<!-- 截图补齐后取消注释（文件放在 docs/images/，文件名与下方 src 保持一致）
 ## 界面预览
 
-<!-- 截图文件放在 docs/images/，文件名与下方 src 保持一致 -->
 <table>
   <tr>
     <th width="50%">上下文点阵 · 分类拆解</th>
@@ -84,6 +85,7 @@
     <td><img src="docs/images/border-beam.webp" alt="工作时输入框边框流光" width="100%" /></td>
   </tr>
 </table>
+-->
 
 ## 快速开始
 
@@ -237,8 +239,10 @@ AGY-Band 站在以下项目的肩膀上，感谢它们的作者：
 
 [MIT](LICENSE) © AGY-Band contributors。保留上游版权声明。
 
+<!--
 ## Star History
 
 如果 AGY-Band 帮上了忙，欢迎点个 Star ⭐ 支持一下。
 
 [![Star History Chart](https://api.star-history.com/svg?repos=JetsonChan/agy-band&type=Date)](https://star-history.com/#JetsonChan/agy-band&Date)
+-->
