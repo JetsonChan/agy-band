@@ -9,7 +9,7 @@
   },
   "restart_policy": "always",
   "display_name": "AGY-Band",
-  "description": "Lightweight composer enhancements for Antigravity: context/speed/dual-ring quota, automatic paste-to-txt & >20MB drop, and working border beam.",
+  "description": "Lightweight composer enhancements for Antigravity: context dot-matrix, cache hit, 5h/7d quota bars, one-click Codex button, auto paste-to-txt & >20MB drop, and working border beam.",
   "has_web_ui": false,
   "agent_permissions": {
     "allows_user_interactions": false
