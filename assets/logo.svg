@@ -5,8 +5,45 @@
       <stop offset="0.5" stop-color="#9B72CB"/>
       <stop offset="1" stop-color="#EA4335"/>
     </linearGradient>
+    <linearGradient id="beam-ambient" x1="28" y1="8" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4285F4" stop-opacity="0"/>
+      <stop offset="0.32" stop-color="#6EA8FE" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#9B72CB" stop-opacity="0.95"/>
+      <stop offset="0.78" stop-color="#EA4335" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#FBBC05" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam-flow" x1="28" y1="8" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4285F4"/>
+      <stop offset="0.35" stop-color="#7CC4FF"/>
+      <stop offset="0.6" stop-color="#B084F5"/>
+      <stop offset="0.85" stop-color="#FF6B5B"/>
+      <stop offset="1" stop-color="#FBC02D"/>
+    </linearGradient>
+    <filter id="beam-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
   </defs>
+
   <rect x="8" y="8" width="112" height="112" rx="28" fill="#18181B" stroke="#3F3F46" stroke-width="3"/>
+
+  <!-- Subtle static top-right ambient rim (also graceful fallback when animation is paused) -->
+  <path d="M 28 8 H 92 A 28 28 0 0 1 120 36 V 100" pathLength="100" stroke="url(#beam-ambient)" stroke-width="5.5" stroke-linecap="round" opacity="0.45" filter="url(#beam-glow)"/>
+  <path d="M 28 8 H 92 A 28 28 0 0 1 120 36 V 100" pathLength="100" stroke="url(#beam-ambient)" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Dynamic flowing light beam hugging top edge -> top-right corner -> right edge -->
+  <path d="M 28 8 H 92 A 28 28 0 0 1 120 36 V 100" pathLength="100" stroke="url(#beam-flow)" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="36 100" filter="url(#beam-glow)">
+    <animate attributeName="stroke-dashoffset" values="36;-100" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.14;0.82;1" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 28 8 H 92 A 28 28 0 0 1 120 36 V 100" pathLength="100" stroke="url(#beam-flow)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="36 100">
+    <animate attributeName="stroke-dashoffset" values="36;-100" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.82;1" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 28 8 H 92 A 28 28 0 0 1 120 36 V 100" pathLength="100" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="22 114">
+    <animate attributeName="stroke-dashoffset" values="29;-107" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"/>
+    <animate attributeName="opacity" values="0;0.75;0.75;0" keyTimes="0;0.16;0.8;1" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+
   <g fill="#6EA8FE">
     <circle cx="34" cy="42" r="4.5"/>
     <circle cx="47" cy="42" r="4.5"/>
