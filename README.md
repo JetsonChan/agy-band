@@ -16,34 +16,51 @@
 - **插件安装与运行**：Node.js `>= 22.13`（或已安装并启动过一次 Antigravity，脚本会自动回退客户端自带的 `agy-node`），零第三方 npm 依赖。
 - **Codex 快捷按钮（可选功能）**：需本机已安装 **Python 3**（`python3` / Windows `python`）以及已登录且在 `PATH` 中的官方 **Codex CLI**（`codex`）；执行代码审查（`review`）时另需 **Git**。若未安装 Codex CLI，其余输入框功能不受影响，也可在设置中关闭该按钮。
 
-## 安装与卸载
+## 一键安装
+
+### macOS / Linux
 
 ```sh
-# macOS / Linux 安装
-sh ./install.sh
-
-# macOS 可选：安装同时在 ~/Applications 生成「Antigravity (AGY-Band).app」一次直启图标（零冷启动重启）
-sh ./install.sh --launcher
-
-# 卸载（自动清理直启图标与未改动的内置 Skill；加 --keep-settings 保留配置）
-sh ./uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.sh | sh
 ```
 
-> **macOS 零重启提示**：默认不强行创建第二个应用图标；如需冷启动一步直达、跳过自动重启，可在安装时加 `--launcher`，或在 `AGY-Band · Setting` 最底部点击 **「macOS 一次直启图标 → 创建」**（随时可一键删除）。
+macOS 可选附加 `--launcher` 在 `~/Applications` 生成一次直启图标（零冷启动重启）：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.sh | sh -s -- --launcher
+```
+
+### Windows (PowerShell)
 
 ```powershell
-# Windows (PowerShell) 安装
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-
-# 卸载
-powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
+irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
 ```
 
-### 让 Agent 帮你安装
+> 安装脚本会自动拉取最新 Release 的 ZIP 与 `.sha256` 校验并安装，完成后清理临时目录。
+> **macOS 零重启提示**：默认不强行创建第二个应用图标；如需冷启动一步直达、跳过自动重启，可在安装时加 `--launcher`，或在 `AGY-Band · Setting` 最底部点击 **「macOS 一次直启图标 → 创建」**（随时可一键删除）。
 
-详见 [docs/INSTALL_AGENT.md](docs/INSTALL_AGENT.md)，或直接复制以下提示词发给 Antigravity / Codex：
+### 卸载
+
+```sh
+# macOS / Linux（加 --keep-settings 保留配置）
+sh ~/.gemini/config/plugins/agy-band/uninstall.sh
+```
+
+```powershell
+# Windows (PowerShell)
+powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugins\agy-band\uninstall.ps1"
+```
+
+<details>
+<summary>备选：手动下载 ZIP 安装 / 让 Agent 代装</summary>
+
+从 [Releases](https://github.com/JetsonChan/agy-band/releases) 下载 `agy-band-v*.zip` 解压后在目录内执行 `sh ./install.sh`（Windows 执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`）。
+
+或详见 [docs/INSTALL_AGENT.md](docs/INSTALL_AGENT.md)，直接复制以下提示词发给 Antigravity / Codex：
 
 > 请帮我安装 AGY-Band：https://github.com/JetsonChan/agy-band 。先阅读 README.md 和 docs/INSTALL_AGENT.md，使用项目提供的统一安装器安装。保留其他插件、账户设置和聊天记录，不要强制退出当前客户端。安装后核对版本并告诉我结果；需要重启时最后提醒我。
+
+</details>
 
 ## 数据目录与归属
 

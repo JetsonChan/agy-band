@@ -16,5 +16,6 @@ for(const file of bundle.files){
   locals.push(header,filename,data);central.push(entry,filename);offset+=header.length+filename.length+data.length;
 }
 const directory=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(bundle.files.length,8);end.writeUInt16LE(bundle.files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
-writeFileSync(join(out,`agy-band-v${bundle.version}.zip`),Buffer.concat([...locals,directory,end]));
+const zipName=`agy-band-v${bundle.version}.zip`,zipBytes=Buffer.concat([...locals,directory,end]);
+writeFileSync(join(out,zipName),zipBytes);writeFileSync(join(out,zipName+'.sha256'),sha256(zipBytes)+'  '+zipName+'\n');
 console.log(JSON.stringify({version:bundle.version,files:bundle.files.length,bundle:name,sha256:sha256(bytes),zip:`agy-band-v${bundle.version}.zip`}));
