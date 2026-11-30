@@ -18,7 +18,7 @@
 </p>
 <!-- plugin-badges:end -->
 
-[安装](#安装) · [底栏状态](#底栏状态) · [一键呼叫 Codex](#一键呼叫-codex) · [顺手的小功能](#顺手的小功能) · [设置](#设置) · [数据与卸载](#数据与卸载) · [致谢](#致谢)
+[安装](#安装) · [安全与实现](#安全与实现) · [输入框增强](#输入框增强) · [一键呼叫 Codex](#一键呼叫-codex) · [顺手的小功能](#顺手的小功能) · [设置](#设置) · [数据与卸载](#数据与卸载) · [致谢](#致谢)
 
 <!-- 主视觉截图，补图后取消注释（docs/images/hero.png）
 <br>
@@ -33,45 +33,57 @@
 
 需要 Antigravity 2.33 及以上版本，以及 Node.js `>= 22.13`（若未单独安装 Node.js，只要启动过一次 Antigravity，脚本会自动复用客户端内置的 `agy-node`）。
 
-**macOS / Linux**
+### 方式一：让 Agent 代装（推荐）
+
+直接把下面这段话发给 Antigravity 或 Codex，它会自动完成下载、校验与安装（详见 [docs/INSTALL_AGENT.md](docs/INSTALL_AGENT.md)）：
+
+```text
+请帮我安装 AGY-Band：https://github.com/JetsonChan/agy-band 。先阅读 README.md 和 docs/INSTALL_AGENT.md，使用项目提供的统一安装器安装。保留其他插件、账户设置和聊天记录，不要强制退出当前客户端。安装后核对版本并告诉我结果；需要重启时最后提醒我。
+```
+
+### 方式二：macOS / Linux 一键安装
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.sh | sh
 ```
 
-**Windows（PowerShell）**
-
-```powershell
-irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
-```
-
-脚本会下载最新 Release 的压缩包，核对 `.sha256` 后完成安装，不会强行关闭正在运行的 Antigravity。装完后重新打开客户端，输入框底栏出现状态条即可。
-
-> **macOS 提示**：从原图标冷启动时，插件会带着调试参数自动重启一次 Antigravity。如果想省掉这一次重启，安装时加上 `--launcher` 参数，或之后在设置底部点「macOS 一次直启图标 → 创建」，会在 `~/Applications` 生成一个直启图标（随时可删）：
+> **macOS 提示**：从原图标冷启动时，插件会带着本地调试参数自动重启一次 Antigravity。如果想省掉这一次重启，安装时加上 `--launcher` 参数，或之后在设置底部点「macOS 一次直启图标 → 创建」，会在 `~/Applications` 生成一个直启图标（随时可删）：
 >
 > ```sh
 > curl -fsSL https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.sh | sh -s -- --launcher
 > ```
 
+### 方式三：Windows（PowerShell）一键安装
+
+```powershell
+irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
+```
+
+脚本会自动拉取最新 Release 压缩包并校验 `.sha256`，安装过程不会强制关闭正在运行的 Antigravity。装完后重新打开客户端，输入框底栏出现状态条即生效。
+
 <details>
-<summary>其他方式：手动下载 ZIP / 让 Agent 代装</summary>
+<summary>手动下载 ZIP 安装 / 更新</summary>
 
 - **手动安装**：从 [Releases](https://github.com/JetsonChan/agy-band/releases) 下载 `agy-band-v*.zip`，解压后在目录内运行 `sh ./install.sh`（Windows 运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`）。
-- **让 Agent 代装**：详见 [docs/INSTALL_AGENT.md](docs/INSTALL_AGENT.md)，也可以直接把下面这段发给 Antigravity 或 Codex：
-
-> 请帮我安装 AGY-Band：https://github.com/JetsonChan/agy-band 。先阅读 README.md 和 docs/INSTALL_AGENT.md，使用项目提供的统一安装器安装。保留其他插件、账户设置和聊天记录，不要强制退出当前客户端。安装后核对版本并告诉我结果；需要重启时最后提醒我。
+- **更新**：重新执行上面的任意一种安装方式即可覆盖升级，个人设置会保留。
 
 </details>
 
-**更新**：重新跑一遍上面的安装命令即可，个人设置会保留。
+## 安全与实现
 
-## 底栏状态
+使用 Antigravity 插件时，最常见的顾虑是会不会改动客户端、有没有风控风险。AGY-Band 的工作方式完全在本机闭环：
 
-不改侧栏，也不占顶部栏，只把日常最常看的三项信息放到输入框底栏：
+- **基于本地调试端口挂载，不改客户端文件**：通过 Antigravity 本机的本地调试窗口将界面挂载到输入框区域，不修改、不反编译、不替换任何客户端安装包或程序文件。
+- **不调远程或第三方 API 查额度**：上下文占用、缓存命中率以及 5h / 7d 用量，全部只读解析自本机 Antigravity 的本地数据库与会话记录——不会额外替你的账号发起任何远程请求，也不经过第三方中转服务，避免异常请求触发风控。
+- **数据完全隔离，随时干净还原**：插件配置与缓存存放在独立的本地目录，不改动原生聊天记录、账号登录态和工作区；卸载后客户端即恢复原状。
 
-- **上下文点阵**：用 `2×5` 点阵实时显示当前对话的上下文占用；点开弹窗可看各部分 token 拆解与压缩次数。
+## 输入框增强
+
+写提示词、判断要不要开新对话或换模型时，视线本来就停在输入框上。AGY-Band 把最常用的上下文与额度信息直接放进输入框底栏，抬眼就能看清当前对话状态，不用切出去翻面板：
+
+- **上下文点阵**：用 `2×5` 点阵实时显示当前对话的上下文占用，点开弹窗可看各部分 token 拆解与压缩次数。
 - **缓存命中率**：显示本步的缓存复用比例，点开查看命中明细。
-- **5h / 7d 额度条**：直接看到两个周期的额度进度；弹窗支持「已用 / 剩余」一键切换，底栏会跟着同步变化。
+- **5h / 7d 额度条**：直观展示两个周期的额度进度；弹窗支持「已用 / 剩余」一键切换，底栏会跟着同步变化。
 
 底栏提供「流光」和「纯色」两套配色，四项指标都可以按习惯单独开关。
 
@@ -132,8 +144,6 @@ irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
 | 恢复默认 | — | 回到初始配置 |
 
 ## 数据与卸载
-
-AGY-Band 通过本机调试接口挂载在客户端内部，不修改 Antigravity 安装文件；上下文与用量数据只读解析自本机数据库与会话记录，不额外发送模型请求。
 
 | 路径 | 用途 |
 | :--- | :--- |
