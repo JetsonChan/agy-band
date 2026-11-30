@@ -20,10 +20,12 @@ Antigravity 输入框增强插件<br>上下文与额度状态 · 一键呼叫 Co
 
 [安装](#安装) · [功能合规性](#功能合规性) · [输入框增强](#输入框增强) · [一键呼叫 Codex](#一键呼叫-codex) · [顺手的小功能](#顺手的小功能) · [设置](#设置) · [数据与卸载](#数据与卸载) · [致谢](#致谢)
 
-<!-- 主视觉截图，补图后取消注释（docs/images/hero.png）
 <br>
-<img src="docs/images/hero.png" width="880" alt="AGY-Band：Antigravity 输入框底栏的上下文点阵、缓存命中率、5h / 7d 额度条与 Codex 快捷按钮" />
--->
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.png" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png" />
+  <img src="docs/images/hero-dark.png" width="880" alt="AGY-Band：Antigravity 输入框底栏的上下文点阵、缓存命中率、5h / 7d 额度条与 Codex 快捷按钮" />
+</picture>
 
 </div>
 
@@ -87,18 +89,18 @@ AGY-Band 把最常用的上下文与额度信息直接放进输入框底栏，�
 
 底栏提供「流光」和「纯色」两套配色，四项指标都可以按习惯单独开关。
 
-<!-- 截图补齐后取消注释（文件放在 docs/images/）
 <p align="center">
-  <img src="docs/images/popover-context.png" width="48%" alt="上下文点阵与分类拆解弹窗" />
-  <img src="docs/images/popover-quota.png" width="48%" alt="5h / 7d 额度条与已用/剩余切换" /><br>
+  <img src="docs/images/popover-context.png" width="46%" alt="上下文点阵与分类拆解弹窗" />
+  &nbsp;&nbsp;
+  <img src="docs/images/popover-quota.png" width="46%" alt="5h / 7d 额度条与已用/剩余切换" /><br>
   <sub>左：上下文拆解 · 右：5h / 7d 额度</sub>
 </p>
 <p align="center">
-  <img src="docs/images/popover-cache.png" width="48%" alt="缓存命中率明细弹窗" />
-  <img src="docs/images/settings.png" width="48%" alt="AGY-Band 设置浮窗" /><br>
+  <img src="docs/images/popover-cache.png" width="46%" alt="缓存命中率明细弹窗" />
+  &nbsp;&nbsp;
+  <img src="docs/images/settings.png" width="46%" alt="AGY-Band 设置浮窗" /><br>
   <sub>左：缓存命中明细 · 右：设置浮窗</sub>
 </p>
--->
 
 ## 一键呼叫 Codex
 
@@ -110,12 +112,16 @@ AGY-Band 把最常用的上下文与额度信息直接放进输入框底栏，�
 
 > 该功能为可选项，需要本机已安装 Python 3 以及已登录且在 `PATH` 中的官方 `codex` CLI（做代码审查另需 Git）。没装 Codex 不影响其他功能，也可以在设置里把这枚按钮关掉。
 
-<!-- 截图补齐后取消注释
 <p align="center">
-  <img src="docs/images/codex-button.png" width="60%" alt="底栏右侧的 Codex 快捷按钮与运行态细弧" /><br>
-  <sub>Codex 后台运行期间，按钮外圈亮起细弧</sub>
+  <img src="docs/images/codex-button.webp" width="520" alt="底栏右侧的 Codex 快捷按钮与运行态细弧" /><br>
+  <sub>Codex 后台运行期间，仅当前会话的按钮外圈亮起单色细弧</sub>
 </p>
--->
+<p align="center">
+  <img src="docs/images/codex-ask-task.png" width="48%" alt="空输入框触发时的上下文候选任务提问卡" />
+  &nbsp;
+  <img src="docs/images/codex-ask-model.png" width="48%" alt="启动前的模型与推理档位确认卡" /><br>
+  <sub>左：空输入框候选任务确认 · 右：启动前模型档位确认</sub>
+</p>
 
 ## 顺手的小功能
 
@@ -123,12 +129,10 @@ AGY-Band 把最常用的上下文与额度信息直接放进输入框底栏，�
 - **大文件自动转引用**（常驻）：拖入超过 20 MB 的本地文件时，自动转为原生文件引用。
 - **工作时边框流光**（默认关闭）：Agent 干活时在输入框边缘亮起一圈细流光，结束就淡出停止渲染。内置 6 套配色、速度滑条和一键预览。
 
-<!-- 截图补齐后取消注释
 <p align="center">
-  <img src="docs/images/border-beam.webp" width="60%" alt="Agent 运行时的输入框边框流光" /><br>
-  <sub>工作时输入框边框流光</sub>
+  <img src="docs/images/border-beam.webp" width="840" alt="Agent 运行时的输入框边框流光" /><br>
+  <sub>工作时输入框边框流光（Gemini 配色）</sub>
 </p>
--->
 
 ## 设置
 
