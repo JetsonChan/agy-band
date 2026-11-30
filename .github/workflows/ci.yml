@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build release ZIP
+        run: node scripts/build-release.mjs
+
+      - name: Verify real ZIP install, reinstall, and uninstall (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK=$(mktemp -d)
+          trap 'rm -rf "$WORK"' EXIT
+          unzip -q dist/agy-band-v*.zip -d "$WORK/unzipped"
+          PKG_DIR=$(find "$WORK/unzipped" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          test -f "$PKG_DIR/docs/INSTALL_AGENT.md"
+          mkdir -p "$WORK/home"
+          (cd "$PKG_DIR" && sh ./install.sh --home "$WORK/home")
+          test -f "$WORK/home/.gemini/config/plugins/agy-band/plugin.json"
+          test -f "$WORK/home/.agents/skills/find-codex/SKILL.md"
+          (cd "$PKG_DIR" && sh ./install.sh --home "$WORK/home")
+          (cd "$PKG_DIR" && sh ./uninstall.sh --home "$WORK/home")
+          test ! -e "$WORK/home/.gemini/config/plugins/agy-band"
+          test ! -e "$WORK/home/.agents/skills/find-codex"
+
+      - name: Verify real ZIP install, reinstall, and uninstall (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $work = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-band-ci-" + [System.Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $work | Out-Null
+          try {
+            $zip = Get-ChildItem -Path "dist/agy-band-v*.zip" | Select-Object -First 1
+            Expand-Archive -LiteralPath $zip.FullName -DestinationPath (Join-Path $work "unzipped") -Force
+            $pkgDir = Get-ChildItem -Path (Join-Path $work "unzipped") -Directory | Select-Object -First 1
+            if (-not (Test-Path (Join-Path $pkgDir.FullName "docs\INSTALL_AGENT.md"))) { throw "Missing docs/INSTALL_AGENT.md in ZIP" }
+            $homeDir = Join-Path $work "home"
+            New-Item -ItemType Directory -Path $homeDir | Out-Null
+            Push-Location $pkgDir.FullName
+            try {
+              powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 --home $homeDir
+              if ($LASTEXITCODE -ne 0) { throw "install.ps1 failed" }
+              if (-not (Test-Path (Join-Path $homeDir ".gemini\config\plugins\agy-band\plugin.json"))) { throw "Plugin not installed" }
+              if (-not (Test-Path (Join-Path $homeDir ".agents\skills\find-codex\SKILL.md"))) { throw "Skill not synced" }
+              powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 --home $homeDir
+              if ($LASTEXITCODE -ne 0) { throw "reinstall failed" }
+              powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1 --home $homeDir
+              if ($LASTEXITCODE -ne 0) { throw "uninstall.ps1 failed" }
+              if (Test-Path (Join-Path $homeDir ".gemini\config\plugins\agy-band")) { throw "Plugin still exists after uninstall" }
+              if (Test-Path (Join-Path $homeDir ".agents\skills\find-codex")) { throw "Skill still exists after uninstall" }
+            } finally { Pop-Location }
+          } finally {
+            Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+          }

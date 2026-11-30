@@ -1,0 +1,17 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "env": {
+    "AGY_POWERTOOLS_VERSION": "1.0.0",
+    "NODE_USE_ENV_PROXY": "0"
+  },
+  "restart_policy": "always",
+  "display_name": "AGY-Band",
+  "description": "Lightweight composer enhancements for Antigravity: context/speed/dual-ring quota, automatic paste-to-txt & >20MB drop, and working border beam.",
+  "has_web_ui": false,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  }
+}
