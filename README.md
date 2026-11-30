@@ -4,9 +4,9 @@
 
 # AGY-Band
 
-**Antigravity 输入框增强插件**
+**Your Antigravity Composer, Upgraded**
 
-把上下文占用、缓存命中与 5h / 7d 额度收进输入框底栏<br>右侧留一枚一键呼叫 Codex 的快捷按钮
+Antigravity 输入框增强插件<br>上下文与额度状态 · 一键呼叫 Codex · 输入效率增强
 
 <!-- plugin-badges:start -->
 <p>
@@ -18,7 +18,7 @@
 </p>
 <!-- plugin-badges:end -->
 
-[安装](#安装) · [安全与实现](#安全与实现) · [输入框增强](#输入框增强) · [一键呼叫 Codex](#一键呼叫-codex) · [顺手的小功能](#顺手的小功能) · [设置](#设置) · [数据与卸载](#数据与卸载) · [致谢](#致谢)
+[安装](#安装) · [功能合规性](#功能合规性) · [输入框增强](#输入框增强) · [一键呼叫 Codex](#一键呼叫-codex) · [顺手的小功能](#顺手的小功能) · [设置](#设置) · [数据与卸载](#数据与卸载) · [致谢](#致谢)
 
 <!-- 主视觉截图，补图后取消注释（docs/images/hero.png）
 <br>
@@ -69,7 +69,7 @@ irm https://raw.githubusercontent.com/JetsonChan/agy-band/main/get.ps1 | iex
 
 </details>
 
-## 安全与实现
+## 功能合规性
 
 AGY-Band 的工作方式完全在本机闭环，不会进行任何客户端改动，仅基于本地调试端口工作，不会进行任何远程遥测或 API 调用：
 
